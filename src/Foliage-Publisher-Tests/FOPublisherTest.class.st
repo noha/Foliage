@@ -76,10 +76,10 @@ FOPublisherTest >> testPublishPaginatesOverviewPastDefaultPageSizeOfTen [
 	publisher publish.
 	self assert: (tempDir / 'generated' / 'blog' / 'index.html') exists.
 	self assert: (tempDir / 'generated' / 'blog' / 'page2.html') exists.
-	self assert: ((tempDir / 'generated' / 'blog' / 'index.html') contents includesSubstring: 'href="/blog/page2.html">older</a>').
+	self assert: ((tempDir / 'generated' / 'blog' / 'index.html') contents includesSubstring: 'href="/blog/page2.html">&larr; older</a>').
 	self assert: ((tempDir / 'generated' / 'blog' / 'index.html') contents includesSubstring: 'newer') not.
 	self assert: ((tempDir / 'generated' / 'blog' / 'index.html') contents includesSubstring: 'January text.') not.
-	self assert: ((tempDir / 'generated' / 'blog' / 'page2.html') contents includesSubstring: 'href="/blog/index.html">newer</a>').
+	self assert: ((tempDir / 'generated' / 'blog' / 'page2.html') contents includesSubstring: 'href="/blog/index.html">newer &rarr;</a>').
 	self assert: ((tempDir / 'generated' / 'blog' / 'page2.html') contents includesSubstring: 'older') not.
 	self assert: ((tempDir / 'generated' / 'blog' / 'page2.html') contents includesSubstring: 'January text.')
 ]
@@ -165,9 +165,9 @@ FOPublisherTest >> testPublishPaginatesTagOverviewPastDefaultPageSizeOfTen [
 	self assert: (tempDir / 'generated' / 'blog' / 'tags' / 'soil' / 'index.html') exists.
 	self assert: (tempDir / 'generated' / 'blog' / 'tags' / 'soil' / 'page2.html') exists.
 	self assert: ((tempDir / 'generated' / 'blog' / 'tags' / 'soil' / 'index.html') contents
-		includesSubstring: 'href="/blog/tags/soil/page2.html">older</a>').
+		includesSubstring: 'href="/blog/tags/soil/page2.html">&larr; older</a>').
 	self assert: ((tempDir / 'generated' / 'blog' / 'tags' / 'soil' / 'page2.html') contents
-		includesSubstring: 'href="/blog/tags/soil/index.html">newer</a>')
+		includesSubstring: 'href="/blog/tags/soil/index.html">newer &rarr;</a>')
 ]
 
 { #category : #tests }

@@ -23,6 +23,37 @@ Second paragraph.'.
 ]
 
 { #category : #tests }
+FOBlogPostTest >> testAbstractFromFrontmatterIsNotShortened [
+	| post text |
+	text := String new: 600 withAll: $b.
+	post := self postFromMarkdown: '# Title
+
+Body text.'.
+	post meta at: #abstract put: text.
+	self assert: post abstract equals: text
+]
+
+{ #category : #tests }
+FOBlogPostTest >> testAbstractFromFrontmatterReplacesTheExcerpt [
+	| post |
+	post := self postFromMarkdown: '# Title
+
+Body text.'.
+	post meta at: #abstract put: 'Written by hand.'.
+	self assert: post abstract equals: 'Written by hand.'
+]
+
+{ #category : #tests }
+FOBlogPostTest >> testAbstractIgnoresAnEmptyFrontmatterField [
+	| post |
+	post := self postFromMarkdown: '# Title
+
+Body text.'.
+	post meta at: #abstract put: ''.
+	self assert: post abstract equals: 'Body text.'
+]
+
+{ #category : #tests }
 FOBlogPostTest >> testAbstractIsLimitedInLength [
 	| post |
 	post := self postFromMarkdown: '# Title

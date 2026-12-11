@@ -54,7 +54,8 @@ FOTagOverviewBuilder >> buildPages [
 FOTagOverviewBuilder >> buildPageIndex: aPageNumber ofTotal: aPageCount posts: allPosts [
 	"Same bodyHtml/outer-template approach as FOBlogOverviewBuilder. A hand-
 	written data/tags/<slug>.md abstract, if present, is shown as an intro
-	paragraph - only on page 1, not repeated on every page."
+	in the highlighted box the blog also uses for series teasers - only on
+	page 1, not repeated on every page."
 	| start stop pagePosts html |
 	start := (aPageNumber - 1) * self pageSize + 1.
 	stop := (aPageNumber * self pageSize) min: allPosts size.
@@ -63,7 +64,7 @@ FOTagOverviewBuilder >> buildPageIndex: aPageNumber ofTotal: aPageCount posts: a
 		ifFalse: [ #() ].
 	html := String streamContents: [ :s |
 		(aPageNumber = 1 and: [ tag hasCustomAbstract ])
-			ifTrue: [ s nextPutAll: '<p>', tag abstract, '</p>' ].
+			ifTrue: [ s nextPutAll: '<div class="series-box"><p>', tag abstract, '</p></div>' ].
 		pagePosts do: [ :post | s nextPutAll: post renderAbstract ].
 		s nextPutAll: (self navigationHtmlForPageIndex: aPageNumber ofTotal: aPageCount) ].
 	^ FOFoliagePage new

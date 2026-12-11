@@ -23,6 +23,11 @@ FOSeriesRenderContext >> partCount [
 ]
 
 { #category : #accessing }
+FOSeriesRenderContext >> partCountString [
+	^ self count: self partCount singular: 'part' plural: 'parts'
+]
+
+{ #category : #accessing }
 FOSeriesRenderContext >> pathString [
 	^ series pathString
 ]

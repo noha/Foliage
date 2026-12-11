@@ -109,6 +109,30 @@ FOBlogTest >> testPostsInSeriesReturnsOnlyMatchingPostsOldestFirst [
 ]
 
 { #category : #tests }
+FOBlogTest >> testTagLineHtmlIsEmptyWithoutTagsAndSeries [
+	FOWebSite new root at: #blog put: blog.
+	blog at: #plain put: (self makePostTitled: 'Plain' publishDate: '2020-01-01').
+	self assert: blog tagLineHtml equals: ''
+]
+
+{ #category : #tests }
+FOBlogTest >> testTagLineHtmlLinksTagsWithCountsAndTheSeriesOverview [
+	| first second third |
+	FOWebSite new root at: #blog put: blog.
+	first := self makePostTitled: 'First' publishDate: '2020-01-01' series: 'intro'.
+	first meta at: #tags put: #('soil').
+	second := self makePostTitled: 'Second' publishDate: '2020-02-01'.
+	second meta at: #tags put: #('soil' 'pharo').
+	third := self makePostTitled: 'Third' publishDate: '2020-03-01'.
+	third meta at: #tags put: #('pharo').
+	blog at: #first put: first.
+	blog at: #second put: second.
+	blog at: #third put: third.
+	self assert: blog tagLineHtml equals:
+		'<p class="tag-line"><a href="/blog/tags/pharo/index.html">Pharo</a> (2) &middot; <a href="/blog/tags/soil/index.html">Soil</a> (2) &middot; <a href="/blog/series/index.html">Series</a> (1)</p>'
+]
+
+{ #category : #tests }
 FOBlogTest >> testSeriesSlugsAndSeriesCollection [
 	blog at: #a put: (self makePostTitled: 'Soil A' publishDate: '2026-07-20' series: 'soil').
 	blog at: #b put: (self makePostTitled: 'Byob A' publishDate: '2023-01-07' series: 'byob').

@@ -46,6 +46,15 @@ FOPageRenderContext >> publicationDate [
 ]
 
 { #category : #accessing }
+FOPageRenderContext >> tagLineHtml [
+	"The blog's tag line for pages that are an overview of a blog (see
+	FOFoliagePage>>blog), empty for every other page."
+	^ (page respondsTo: #blog)
+		ifTrue: [ page blog ifNil: [ '' ] ifNotNil: [ :aBlog | aBlog tagLineHtml ] ]
+		ifFalse: [ '' ]
+]
+
+{ #category : #accessing }
 FOPageRenderContext >> title [
 	^ page title
 ]

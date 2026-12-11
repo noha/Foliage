@@ -4,6 +4,24 @@ Class {
 	#category : #'Foliage-Core-Tests'
 }
 
+{ #category : #tests }
+FOPageRenderContextTest >> testTagLineHtmlComesFromTheBlogOfAnOverviewPage [
+	| blog tagged page |
+	blog := FOBlog new title: 'My Blog'; yourself.
+	FOWebSite new root at: #blog put: blog.
+	tagged := self makePage.
+	tagged meta at: #tags put: #('soil').
+	blog at: #tagged put: tagged.
+	page := self makePage blog: blog; yourself.
+	self assert: (FOPageRenderContext new page: page; yourself) tagLineHtml equals: blog tagLineHtml.
+	self deny: blog tagLineHtml isEmpty
+]
+
+{ #category : #tests }
+FOPageRenderContextTest >> testTagLineHtmlIsEmptyForAPageWithoutBlog [
+	self assert: (FOPageRenderContext new page: self makePage; yourself) tagLineHtml equals: ''
+]
+
 { #category : #private }
 FOPageRenderContextTest >> makePage [
 	^ FOFoliagePage new

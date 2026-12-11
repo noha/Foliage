@@ -116,6 +116,16 @@ FOBlogOverviewBuilderTest >> testPaginationSplitsPostsAcrossPagesNewestFirst [
 ]
 
 { #category : #tests }
+FOBlogOverviewBuilderTest >> testEveryPageKnowsItsBlog [
+	| pages |
+	blog at: #jan put: (self makePostTitled: 'Jan post' publishDate: '2020-01-01' text: 'Jan text.').
+	blog at: #feb put: (self makePostTitled: 'Feb post' publishDate: '2020-02-01' text: 'Feb text.').
+	pages := FOBlogOverviewBuilder new blog: blog; pageSize: 1; buildPages.
+	self assert: pages size equals: 2.
+	pages do: [ :each | self assert: each blog equals: blog ]
+]
+
+{ #category : #tests }
 FOBlogOverviewBuilderTest >> testPageFilenames [
 	self assert: (FOBlogOverviewBuilder pageFilenameFor: 1) equals: #'index.html'.
 	self assert: (FOBlogOverviewBuilder pageFilenameFor: 2) equals: #'page2.html'.

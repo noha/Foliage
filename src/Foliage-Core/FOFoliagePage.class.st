@@ -3,7 +3,8 @@ Class {
 	#superclass : #FOPageWithMetadata,
 	#instVars : [
 		'document',
-		'bodyHtml'
+		'bodyHtml',
+		'blog'
 	],
 	#category : #'Foliage-Core-Model'
 }
@@ -11,6 +12,18 @@ Class {
 { #category : #visiting }
 FOFoliagePage >> acceptFOVisitor: aFOVisitor [
 	^ aFOVisitor visitFoliagePage: self
+]
+
+{ #category : #accessing }
+FOFoliagePage >> blog [
+	"The blog this generated page is an overview of, if any - lets the page's
+	template ask for blog-wide content such as the tag line."
+	^ blog
+]
+
+{ #category : #accessing }
+FOFoliagePage >> blog: aFOBlog [
+	blog := aFOBlog
 ]
 
 { #category : #accessing }

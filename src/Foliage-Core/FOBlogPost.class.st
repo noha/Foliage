@@ -6,9 +6,14 @@ Class {
 
 { #category : #accessing }
 FOBlogPost >> abstract [
-	"Plain-text excerpt of the post body. The leading level-1 heading is the
-	post title, which the abstract templates already show, so it is left out."
-	| fullText |
+	"The abstract: the 'abstract:' frontmatter field if the author wrote one,
+	otherwise a plain-text excerpt of the post body. The leading level-1
+	heading is the post title, which the abstract templates already show, so
+	it is left out of the excerpt."
+	| written fullText |
+	written := self meta at: #abstract ifAbsent: [ nil ].
+	(written isString and: [ written trimBoth notEmpty ])
+		ifTrue: [ ^ written trimBoth ].
 	fullText := String streamContents: [ :out |
 		self abstractBlocks
 			do: [ :each | out nextPutAll: (FOPlainTextVisitor render: each) ]

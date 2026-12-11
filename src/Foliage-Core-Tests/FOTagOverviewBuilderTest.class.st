@@ -82,7 +82,7 @@ FOTagOverviewBuilderTest >> testBuildPageShowsHandWrittenAbstractAsIntroOnPageOn
 	stream := WriteStream on: String new.
 	pages first renderOn: stream.
 	self assert: (stream contents includesSubstring:
-		'<p>A hand-written intro.</p><article>Part 2 text.</article>').
+		'<div class="series-box"><p>A hand-written intro.</p></div><article>Part 2 text.</article>').
 	self assert: (pages first htmlString includesSubstring: 'href="/blog/tags/soil/page2.html">&larr; older</a>').
 	self deny: (pages second htmlString includesSubstring: 'hand-written intro')
 ]

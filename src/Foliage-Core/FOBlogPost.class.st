@@ -6,14 +6,28 @@ Class {
 
 { #category : #accessing }
 FOBlogPost >> abstract [
+	"Plain-text excerpt of the post body. The leading level-1 heading is the
+	post title, which the abstract templates already show, so it is left out."
 	| fullText |
-	fullText := FOPlainTextVisitor render: self document.
+	fullText := String streamContents: [ :out |
+		self abstractBlocks
+			do: [ :each | out nextPutAll: (FOPlainTextVisitor render: each) ]
+			separatedBy: [ out space ] ].
 	^ fullText first: (fullText size min: self abstractAmountOfCharacters)
 ]
 
 { #category : #accessing }
 FOBlogPost >> abstractAmountOfCharacters [
 	^ 400
+]
+
+{ #category : #private }
+FOBlogPost >> abstractBlocks [
+	| blocks |
+	blocks := self document children.
+	^ (blocks notEmpty and: [ (blocks first isKindOf: FOHeader) and: [ blocks first level = 1 ] ])
+		ifTrue: [ blocks allButFirst ]
+		ifFalse: [ blocks ]
 ]
 
 { #category : #accessing }

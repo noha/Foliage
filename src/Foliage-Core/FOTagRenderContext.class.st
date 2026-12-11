@@ -23,6 +23,11 @@ FOTagRenderContext >> postCount [
 ]
 
 { #category : #accessing }
+FOTagRenderContext >> postCountString [
+	^ self count: self postCount singular: 'post' plural: 'posts'
+]
+
+{ #category : #accessing }
 FOTagRenderContext >> pathString [
 	^ tag pathString
 ]

@@ -40,6 +40,16 @@ FOTag >> dataAbstractFile [
 	^ (self website dataPath / 'tags' / (slug, '.md')) asFileReference
 ]
 
+{ #category : #accessing }
+FOTag >> dataTitle [
+	"The 'title:' line of data/tags/<slug>.md, or nil when there is no such
+	file or it has no title."
+	self hasCustomAbstract ifFalse: [ ^ nil ].
+	^ (FOFrontmatterParser parse: self dataAbstractFile contents)
+		at: #title
+		ifAbsent: [ nil ]
+]
+
 { #category : #testing }
 FOTag >> hasCustomAbstract [
 	^ self dataAbstractFile exists
@@ -94,7 +104,9 @@ FOTag >> slug: aString [
 
 { #category : #accessing }
 FOTag >> title [
-	^ self class titleFromSlug: slug
+	"The display name from data/tags/<slug>.md if given (e.g. 'OSS',
+	'DevOps'), otherwise derived from the slug."
+	^ self dataTitle ifNil: [ self class titleFromSlug: slug ]
 ]
 
 { #category : #accessing }

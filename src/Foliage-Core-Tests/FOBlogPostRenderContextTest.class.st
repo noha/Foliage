@@ -92,6 +92,21 @@ FOBlogPostRenderContextTest >> testTagsHtmlListsAllTagsAsLinksToTheirOverviewPag
 ]
 
 { #category : #tests }
+FOBlogPostRenderContextTest >> testTagsHtmlUsesTheTitleFromTheTagDataFile [
+	| dataDir site taggedBlog |
+	dataDir := FileLocator temp / ('fo-tags-html-test-', UUID new asString36).
+	[ (dataDir / 'tags') ensureCreateDirectory.
+	(dataDir / 'tags' / 'oss.md') writeStreamDo: [ :s | s nextPutAll: 'title: OSS' ].
+	site := FOWebSite new dataPath: dataDir; yourself.
+	taggedBlog := FOBlog new title: 'My Blog'; yourself.
+	site root at: #blog put: taggedBlog.
+	taggedBlog at: #tagged put: (self makePostTitled: 'Tagged' publishDate: '2020-01-01' tags: #('oss' 'soil')).
+	self assert: (self contextFor: (taggedBlog / #tagged)) tagsHtml equals:
+		'<a href="/blog/tags/oss/index.html">OSS</a>, <a href="/blog/tags/soil/index.html">Soil</a>' ]
+		ensure: [ dataDir deleteAll ]
+]
+
+{ #category : #tests }
 FOBlogPostRenderContextTest >> testSeriesTeaserFallsBackToFirstPostAbstractWithNoDataFiles [
 	| part1 |
 	blog at: #part1 put: (self makePostTitled: 'Part 1' publishDate: '2026-07-20' series: 'soil').

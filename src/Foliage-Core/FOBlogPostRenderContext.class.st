@@ -78,6 +78,6 @@ FOBlogPostRenderContext >> tagsHtml [
 		self page tags
 			do: [ :slug |
 				s nextPutAll: '<a href="', page parent pathString, '/tags/', slug, '/index.html">',
-					(FOTag titleFromSlug: slug), '</a>' ]
+					(FOTag new slug: slug; blog: page parent; yourself) title, '</a>' ]
 			separatedBy: [ s nextPutAll: ', ' ] ]
 ]

@@ -84,6 +84,7 @@ FOBlogOverviewBuilder >> buildPageIndex: aPageNumber ofTotal: aPageCount posts: 
 		s nextPutAll: (self navigationHtmlForPageIndex: aPageNumber ofTotal: aPageCount) ].
 	^ FOFoliagePage new
 		parent: blog parent;
+		blog: blog;
 		title: blog title;
 		layout: blog layout;
 		bodyHtml: html;

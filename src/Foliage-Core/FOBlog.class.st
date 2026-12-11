@@ -174,6 +174,22 @@ FOBlog >> tagSlugs [
 ]
 
 { #category : #tags }
+FOBlog >> tagLineHtml [
+	"One line linking every tag with its number of posts, followed by the
+	series overview with its number of series, e.g. 'Soil (19) · Pharo (35)
+	· Series (2)'. Built here as a string because templates never iterate
+	collections. Empty when the blog has neither tags nor series."
+	| entries |
+	entries := OrderedCollection new.
+	self tags do: [ :tag |
+		entries add: '<a href="', tag pathString, '">', tag title, '</a> (', tag postCount printString, ')' ].
+	self series ifNotEmpty: [ :allSeries |
+		entries add: '<a href="', self pathString, '/series/index.html">Series</a> (', allSeries size printString, ')' ].
+	entries isEmpty ifTrue: [ ^ '' ].
+	^ '<p class="tag-line">', (' &middot; ' join: entries), '</p>'
+]
+
+{ #category : #tags }
 FOBlog >> postsTagged: aSlug [
 	"Newest-first, unlike #postsInSeries: - tags have no reading order."
 	^ (self publishedPosts select: [ :post | post tags includes: aSlug ]) sorted: #publishDate descending

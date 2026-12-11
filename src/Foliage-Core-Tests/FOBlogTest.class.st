@@ -116,20 +116,34 @@ FOBlogTest >> testTagLineHtmlIsEmptyWithoutTagsAndSeries [
 ]
 
 { #category : #tests }
-FOBlogTest >> testTagLineHtmlLinksTagsWithCountsAndTheSeriesOverview [
-	| first second third |
+FOBlogTest >> testTagLineHtmlOmitsTheSeriesLineWithoutSeries [
+	| post |
+	FOWebSite new root at: #blog put: blog.
+	post := self makePostTitled: 'Tagged' publishDate: '2020-01-01'.
+	post meta at: #tags put: #('soil').
+	blog at: #tagged put: post.
+	self assert: blog tagLineHtml equals:
+		'<div class="series-box"><p>Browse by topic: <a href="/blog/tags/soil/index.html">Soil</a> (1)</p></div>'
+]
+
+{ #category : #tests }
+FOBlogTest >> testTagLineHtmlOrdersTagsByPostCountThenTitleAndListsSeries [
+	| first second third fourth |
 	FOWebSite new root at: #blog put: blog.
 	first := self makePostTitled: 'First' publishDate: '2020-01-01' series: 'intro'.
-	first meta at: #tags put: #('soil').
+	first meta at: #tags put: #('soil' 'zeta').
 	second := self makePostTitled: 'Second' publishDate: '2020-02-01'.
-	second meta at: #tags put: #('soil' 'pharo').
+	second meta at: #tags put: #('soil' 'pharo' 'alpha').
 	third := self makePostTitled: 'Third' publishDate: '2020-03-01'.
-	third meta at: #tags put: #('pharo').
+	third meta at: #tags put: #('pharo' 'soil').
+	fourth := self makePostTitled: 'Fourth' publishDate: '2020-04-01'.
+	fourth meta at: #tags put: #('zeta').
 	blog at: #first put: first.
 	blog at: #second put: second.
 	blog at: #third put: third.
+	blog at: #fourth put: fourth.
 	self assert: blog tagLineHtml equals:
-		'<p class="tag-line"><a href="/blog/tags/pharo/index.html">Pharo</a> (2) &middot; <a href="/blog/tags/soil/index.html">Soil</a> (2) &middot; <a href="/blog/series/index.html">Series</a> (1)</p>'
+		'<div class="series-box"><p>Browse by topic: <a href="/blog/tags/soil/index.html">Soil</a> (3) &middot; <a href="/blog/tags/pharo/index.html">Pharo</a> (2) &middot; <a href="/blog/tags/zeta/index.html">Zeta</a> (2) &middot; <a href="/blog/tags/alpha/index.html">Alpha</a> (1)</p><p>Series: <a href="/blog/series/intro.html">Intro</a></p></div>'
 ]
 
 { #category : #tests }

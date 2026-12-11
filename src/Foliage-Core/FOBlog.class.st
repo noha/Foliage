@@ -175,18 +175,24 @@ FOBlog >> tagSlugs [
 
 { #category : #tags }
 FOBlog >> tagLineHtml [
-	"One line linking every tag with its number of posts, followed by the
-	series overview with its number of series, e.g. 'Soil (19) · Pharo (35)
-	· Series (2)'. Built here as a string because templates never iterate
+	"A box that leads readers to the topics of the blog: every tag with its
+	number of posts, most posts first and alphabetical among equals, and every
+	series. Built here as a string because templates never iterate
 	collections. Empty when the blog has neither tags nor series."
-	| entries |
-	entries := OrderedCollection new.
-	self tags do: [ :tag |
-		entries add: '<a href="', tag pathString, '">', tag title, '</a> (', tag postCount printString, ')' ].
-	self series ifNotEmpty: [ :allSeries |
-		entries add: '<a href="', self pathString, '/series/index.html">Series</a> (', allSeries size printString, ')' ].
-	entries isEmpty ifTrue: [ ^ '' ].
-	^ '<p class="tag-line">', (' &middot; ' join: entries), '</p>'
+	| tagLinks seriesLinks |
+	tagLinks := (self tags asSortedCollection: [ :a :b |
+		a postCount > b postCount
+			or: [ a postCount = b postCount and: [ a title asLowercase <= b title asLowercase ] ] ])
+		collect: [ :tag | '<a href="', tag pathString, '">', tag title, '</a> (', tag postCount printString, ')' ].
+	seriesLinks := self series collect: [ :each | '<a href="', each pathString, '">', each title, '</a>' ].
+	(tagLinks isEmpty and: [ seriesLinks isEmpty ]) ifTrue: [ ^ '' ].
+	^ String streamContents: [ :s |
+		s nextPutAll: '<div class="series-box">'.
+		tagLinks isEmpty ifFalse: [
+			s nextPutAll: '<p>Browse by topic: ', (' &middot; ' join: tagLinks), '</p>' ].
+		seriesLinks isEmpty ifFalse: [
+			s nextPutAll: '<p>Series: ', (' &middot; ' join: seriesLinks), '</p>' ].
+		s nextPutAll: '</div>' ]
 ]
 
 { #category : #tags }
